@@ -5,7 +5,7 @@ description = "Claude payloads python mappings"
 authors = [{name = "Tesla2000", email = "fratajczak124@gmail.com"}]
 readme = "README.md"
 requires-python = ">=3.9"
-dependencies = []
+dependencies = ["pydantic>=2"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -71,7 +71,7 @@ line-length = 79
 
 [tool.ruff.lint]
 select = ["ALL"]
-ignore = ["D", "E501", "S101", "S603", "S607", "COM812", "CPY001", "EM102", "TRY003", "TRY301", "TC001", "TC002", "TC003", "T201", "CPY001"]
+ignore = ["D", "E501", "S101", "S603", "S607", "COM812", "CPY001", "EM102", "TRY003", "TRY301", "TC001", "TC002", "TC003", "T201", "CPY001", "FA100"]
 extend-select = ["PLR0913", "PLR0915"]
 preview = true
 
