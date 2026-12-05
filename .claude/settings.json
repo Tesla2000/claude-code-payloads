@@ -1,0 +1,23 @@
+{
+  "extraKnownMarketplaces": {
+    "agentic-hooks": {
+      "source": {"source": "directory", "path": "./.claude/shared/hooks"}
+    },
+    "agentic-skills": {
+      "source": {"source": "directory", "path": "./.claude/shared/skills"}
+    },
+    "agentic-agents": {
+      "source": {"source": "directory", "path": "./.claude/shared/agents"}
+    },
+    "agentic-commands": {
+      "source": {"source": "directory", "path": "./.claude/shared/commands"}
+    }
+  },
+  "enabledPlugins": {
+    "agentic-hooks@agentic-hooks": true,
+    "agentic-skills@agentic-skills": true,
+    "agentic-agents@agentic-agents": true,
+    "agentic-commands@agentic-commands": true
+  },
+  "autoCompactWindow": 400000
+}
