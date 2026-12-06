@@ -16,4 +16,4 @@ class StopPayload(HookPayload):
     background_tasks: tuple[BackgroundTask, ...]
     # Only ever [] in captures so far; its item shape is unknown.
     session_crons: tuple[object, ...]
-    effort: Effort
+    effort: Optional[Effort] = None

@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Literal, Optional
 
 from claude_code_payloads._effort import Effort
 from claude_code_payloads._hook_event_name import HookEventName
@@ -9,4 +9,4 @@ class PreToolUsePayload(HookPayload):
     hook_event_name: Literal[HookEventName.PRE_TOOL_USE]
     permission_mode: str
     tool_use_id: str
-    effort: Effort
+    effort: Optional[Effort] = None

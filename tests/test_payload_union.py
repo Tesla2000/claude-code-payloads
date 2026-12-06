@@ -35,6 +35,10 @@ from tests.samples import (
 
 PAYLOAD_ADAPTER: TypeAdapter[Payload] = TypeAdapter(Payload)
 
+CONDITIONAL_FIELDS = frozenset(
+    {"prompt_id", "scratchpad_dir", "session_title", "effort"}
+)
+
 ROUTING_CASES = (
     (EDIT_PAYLOAD, EditPayload),
     (WRITE_PAYLOAD, WritePayload),
@@ -55,3 +59,23 @@ class TestPayloadUnion:
         data: dict[str, object], expected: type
     ) -> None:
         assert isinstance(PAYLOAD_ADAPTER.validate_python(data), expected)
+
+    @staticmethod
+    @pytest.mark.parametrize(("data", "expected"), ROUTING_CASES)
+    def test_accepts_events_without_conditional_fields(
+        data: dict[str, object], expected: type
+    ) -> None:
+        trimmed = {
+            key: value
+            for key, value in data.items()
+            if key not in CONDITIONAL_FIELDS
+        }
+        assert isinstance(PAYLOAD_ADAPTER.validate_python(trimmed), expected)
+
+    @staticmethod
+    @pytest.mark.parametrize(("data", "expected"), ROUTING_CASES)
+    def test_accepts_events_from_a_subagent(
+        data: dict[str, object], expected: type
+    ) -> None:
+        subagent = {**data, "agent_id": "agent-1", "agent_type": "Explore"}
+        assert isinstance(PAYLOAD_ADAPTER.validate_python(subagent), expected)

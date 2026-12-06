@@ -10,4 +10,4 @@ class PromptPayload(HookPayload):
     hook_event_name: Literal[HookEventName.USER_PROMPT_SUBMIT]
     permission_mode: str
     prompt: str
-    session_title: Optional[str]
+    session_title: Optional[str] = None
